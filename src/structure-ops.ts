@@ -35,6 +35,7 @@ function newSceneMap(): Y.Map<unknown> {
   m.set('storyDay', '');
   m.set('arcBeats', new Y.Map<unknown>());
   m.set('storylineIds', new Y.Map<unknown>());
+  m.set('beatId', null);
   m.set('omit', null);
   m.set('versions', new Y.Array<unknown>());
   m.set('estimatedSeconds', null);

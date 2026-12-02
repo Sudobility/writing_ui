@@ -5,8 +5,8 @@
     "": {
       "name": "@sudobility/writing_ui",
       "dependencies": {
-        "@sudobility/writing_core": "^0.1.10",
-        "@sudobility/writing_formats": "^0.1.12",
+        "@sudobility/writing_core": "^0.1.11",
+        "@sudobility/writing_formats": "^0.1.13",
       },
       "devDependencies": {
         "@testing-library/dom": "~10.4.2",
@@ -97,9 +97,9 @@
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
-    "@sudobility/writing_core": ["@sudobility/writing_core@0.1.10", "https://npm.pkg.github.com/download/@sudobility/writing_core/0.1.10/bf003afd4aef446e262c32217b8252603d30ef37", { "dependencies": { "@noble/hashes": "~2.4.0", "harfbuzzjs": "1.6.1", "yjs": "~13.6.32", "zod": "~4.6.5" } }, "sha512-qB6R42jpIcp2/Q/trgXLulN4Zd8Cl2IFl3ZkiWEg4YGZMQuKfmoj/BWQ7Hkwlm6ld+KeavLRY+0OI0FZCbRUJA=="],
+    "@sudobility/writing_core": ["@sudobility/writing_core@0.1.11", "https://npm.pkg.github.com/download/@sudobility/writing_core/0.1.11/11f122f09d3c16a782e2ff4b1b77005462bb2f34", { "dependencies": { "@noble/hashes": "~2.4.0", "harfbuzzjs": "1.6.1", "yjs": "~13.6.32", "zod": "~4.6.5" } }, "sha512-jjyK7zAlvVndPrSUNLITnSY97ZQurJxzdFCfiC0c+ghd2aD4w3q/Iy/XPaaepRnfbRNx8B65jZBNFIwHXENXvg=="],
 
-    "@sudobility/writing_formats": ["@sudobility/writing_formats@0.1.12", "https://npm.pkg.github.com/download/@sudobility/writing_formats/0.1.12/910942e9c9c8755ebb7ffec7167cf5f7e6bee4e0", { "dependencies": { "@sudobility/writing_core": "^0.1.10", "fast-xml-parser": "~5.11.1", "fflate": "~0.8.3" } }, "sha512-xyx2j8rTIANPcvhiPZ12KtvXeWPa85DmmsuVWy5fRi+j9lof8fnFmA1cdJOhChVC4/XCsDC3uAWrBqYHlLJt4A=="],
+    "@sudobility/writing_formats": ["@sudobility/writing_formats@0.1.13", "https://npm.pkg.github.com/download/@sudobility/writing_formats/0.1.13/9d732475d3a33432789d285a15f2c9604d7045f1", { "dependencies": { "@sudobility/writing_core": "^0.1.11", "fast-xml-parser": "~5.11.1", "fflate": "~0.8.3" } }, "sha512-GKoLAaqt8fK6bdH0BnrpHQeQhqjzQ/m19Pgum04Y5iUWY69DpOydOvuxfNMMpaiwHsOiNstoK4IOG4+qP0kHHQ=="],
 
     "@testing-library/dom": ["@testing-library/dom@10.4.2", "", { "dependencies": { "@babel/code-frame": "^7.10.4", "@babel/runtime": "^7.12.5", "@types/aria-query": "^5.0.1", "aria-query": "5.3.0", "dom-accessibility-api": "^0.5.9", "lz-string": "^1.5.0", "picocolors": "1.1.1", "pretty-format": "^27.0.2" } }, "sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q=="],
 
