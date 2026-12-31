@@ -1,6 +1,6 @@
 {
   "name": "@sudobility/writing_ui",
-  "version": "0.1.28",
+  "version": "0.1.29",
   "description": "Writing UI components for web and React Native, built on @sudobility/ui",
   "type": "module",
   "main": "dist/index.js",
@@ -45,7 +45,7 @@
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "@sudobility/types": "^1.11.3",
-    "@sudobility/ui": ">=0.0.12",
+    "@sudobility/ui": ">=0.0.13",
     "@sudobility/writing_core": "^0.1.13",
     "@sudobility/writing_formats": "^0.1.15",
     "react-dom": "^18.0.0 || ^19.0.0",
@@ -64,7 +64,7 @@
     "@sudobility/components": "^5.3.90",
     "@sudobility/design": "^1.1.74",
     "@sudobility/types": "^1.11.3",
-    "@sudobility/ui": ">=0.0.12",
+    "@sudobility/ui": ">=0.0.13",
     "@sudobility/writing_core": "^0.1.13",
     "@sudobility/writing_formats": "^0.1.15",
     "@testing-library/dom": "~10.4.2",

@@ -9,7 +9,7 @@
         "@sudobility/components": "^5.3.90",
         "@sudobility/design": "^1.1.74",
         "@sudobility/types": "^1.11.3",
-        "@sudobility/ui": ">=0.0.12",
+        "@sudobility/ui": ">=0.0.13",
         "@sudobility/writing_core": "^0.1.13",
         "@sudobility/writing_formats": "^0.1.15",
         "@testing-library/dom": "~10.4.2",
@@ -34,7 +34,7 @@
       },
       "peerDependencies": {
         "@sudobility/types": "^1.11.3",
-        "@sudobility/ui": ">=0.0.12",
+        "@sudobility/ui": ">=0.0.13",
         "@sudobility/writing_core": "^0.1.13",
         "@sudobility/writing_formats": "^0.1.15",
         "react": "^18.0.0 || ^19.0.0",
@@ -608,7 +608,7 @@
 
     "@sudobility/types": ["@sudobility/types@1.11.3", "https://npm.pkg.github.com/download/@sudobility/types/1.11.3/b7f1501bb89ffdc505bf3114e8d65b55bf8bcee8", {}, "sha512-XswVTxAzl/44OKF45ZB6HN8gEDDsxSlHIjl0feed2JhKRrDtpToHApONa81D2g3s9y5rCyR8LVCjXI3HuBeGRQ=="],
 
-    "@sudobility/ui": ["@sudobility/ui@0.0.12", "https://npm.pkg.github.com/download/@sudobility/ui/0.0.12/4446cd2962505c782998296a48a389d8ec4e0d61", { "peerDependencies": { "@react-three/fiber": ">=8", "@shopify/react-native-skia": ">=1", "@sudobility/building_blocks": ">=0.0.407", "@sudobility/building_blocks_rn": ">=0.0.140", "@sudobility/components": "^5.3.90", "@sudobility/components-rn": "^1.0.171", "@sudobility/threejs_windows": "^0.1.1", "@sudobility/windows_canvas_rn": "^0.2.16", "react": ">=18", "react-native": ">=0.81", "react-native-webgpu": "0.30.0", "three": ">=0.170" } }, "sha512-hEiXSw8+gpxQR6rAsPFP0/K9eZMGPzqOl9o+GWVVCV3BCS9qV3PQGn9pcWA+bG2Fkmb+VkatKxCyxZLXLZugfg=="],
+    "@sudobility/ui": ["@sudobility/ui@0.0.13", "https://npm.pkg.github.com/download/@sudobility/ui/0.0.13/ddd3ad7010911448f243eb427cf45dd1bad3e980", { "peerDependencies": { "@react-three/fiber": ">=8", "@shopify/react-native-skia": ">=1", "@sudobility/building_blocks": ">=0.0.407", "@sudobility/building_blocks_rn": ">=0.0.140", "@sudobility/components": "^5.3.90", "@sudobility/components-rn": "^1.0.171", "@sudobility/threejs_windows": "^0.1.1", "@sudobility/windows_canvas_rn": "^0.2.16", "react": ">=18", "react-native": ">=0.81", "react-native-webgpu": "0.30.0", "three": ">=0.170" } }, "sha512-gsYnP4rU3s/HI048B5dkwiHGeYQT3wS+GyCqXA5rKxYlwLbU+7GlhVO/jiPzlq9t8+wMlm3Xtlo2ezkpdaeHZQ=="],
 
     "@sudobility/windows_canvas_rn": ["@sudobility/windows_canvas_rn@0.2.16", "https://npm.pkg.github.com/download/@sudobility/windows_canvas_rn/0.2.16/a2859f3d71f6517ec1061c0b63a902511bd8fb52", { "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-native": ">=0.76.0" } }, "sha512-uct4T8Zc0ZxNFQsCAmHT+EGa133ehUxRggGgGpoBicCcwGry67z6Z5cRChE4TW8bUolIEhCARR+22az3sopaHg=="],
 
