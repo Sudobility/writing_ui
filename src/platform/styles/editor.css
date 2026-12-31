@@ -1,0 +1,482 @@
+/* Courier Prime (SIL OFL 1.1, see ../fonts/OFL.txt). 12 pt Courier Prime advances exactly 0.1 in. */
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('../fonts/CourierPrime-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('../fonts/CourierPrime-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('../fonts/CourierPrime-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('../fonts/CourierPrime-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.wui-editor {
+  position: relative;
+  overflow: auto;
+  height: 100%;
+  background: var(--wui-bg, hsl(var(--muted)));
+  padding: 32px 16px 96px;
+  box-sizing: border-box;
+}
+
+.wui-page {
+  position: relative;
+  box-sizing: content-box;
+  margin: 0 auto;
+  padding: 0.5in 0.75in 1in;
+  background: var(--wui-paper, hsl(var(--card)));
+  color: var(--wui-ink, hsl(var(--card-foreground)));
+  box-shadow: var(--shadow-md);
+  min-height: 8in;
+  outline: none;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-synthesis: none;
+  letter-spacing: 0;
+  caret-color: currentColor;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wui-page[contenteditable='false'] {
+  cursor: default;
+}
+
+.wui-el {
+  position: relative;
+  min-height: 1em;
+}
+
+/* Elements a script does not print: outline levels, sequences, notes. */
+.wui-el.wui-hidden {
+  opacity: 0.6;
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 6px;
+  margin-left: -9px;
+}
+.wui-el.wui-nonprinting {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    hsl(var(--foreground) / 0.04) 6px 12px
+  );
+}
+/* Omitted scenes stay visible but struck through and dimmed. */
+.wui-el[data-scene-num]::before {
+  content: attr(data-scene-num);
+  position: absolute;
+  right: 100%;
+  margin-right: 0.35in;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.8em;
+  user-select: none;
+  pointer-events: none;
+}
+/* Dual dialogue is drawn as two stacked blocks here (side by side only in the page view), marked with a badge on each cue. */
+.wui-el[data-dual] {
+  box-shadow: inset 3px 0 0 hsl(var(--info) / 0.45);
+}
+.wui-el[data-dual][data-role='character']::after {
+  content: 'dual ' attr(data-dual);
+  position: absolute;
+  right: 0;
+  top: 0;
+  font:
+    600 10px/1.4 system-ui,
+    sans-serif;
+  color: hsl(var(--info));
+  background: hsl(var(--info) / 0.12);
+  border-radius: 3px;
+  padding: 0 4px;
+  user-select: none;
+  pointer-events: none;
+}
+/* Revision bar: a thin bar in the set's colour to the left of any element holding a revised run or deletion. */
+.wui-el[data-rev-set] {
+  box-shadow: -4px 0 0 0 var(--wui-rev-color, hsl(var(--primary)));
+}
+.wui-el.wui-omitted {
+  text-decoration: line-through;
+}
+.wui-el.wui-omitted > span {
+  opacity: 0.45;
+}
+/* An omitted scene's heading carries an OMITTED badge (out of flow, so the strike-through does not reach it). */
+.wui-el[data-omitted-heading]::after {
+  content: 'OMITTED';
+  position: absolute;
+  right: 0;
+  top: 0;
+  font:
+    600 10px/1.4 system-ui,
+    sans-serif;
+  color: hsl(var(--warning));
+  background: hsl(var(--warning) / 0.12);
+  border: 1px solid hsl(var(--warning) / 0.5);
+  border-radius: 3px;
+  padding: 0 4px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.wui-el[data-placeholder]:empty::before,
+.wui-el[data-placeholder]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  /* The ink of the page, faded: it follows the paper in light and dark. */
+  color: inherit;
+  opacity: 0.35;
+  font-style: italic;
+}
+.wui-el[data-placeholder]:not([data-empty])::before {
+  content: none;
+}
+
+.wui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.wui-remote-caret {
+  position: absolute;
+  width: 2px;
+  pointer-events: none;
+}
+.wui-remote-label {
+  position: absolute;
+  top: -1.35em;
+  left: -1px;
+  padding: 0 4px;
+  border-radius: 3px 3px 3px 0;
+  font:
+    600 10px/1.4 system-ui,
+    sans-serif;
+  /* On a collaborator's own colour (data): see the exceptions in CLAUDE.md. */
+  color: var(--wui-remote-ink, #fff);
+  white-space: nowrap;
+}
+
+/* Comments: an element that carries an open comment is tinted by the shared editor's class (bg-warning/10);
+   here its edge, and the right-margin marker badges. The markers, the thumbnails and the options of the name
+   list are the contract's `Pressable` (a `button` that carries reset utilities: `flex`, `p-0`, `border-0`,
+   `bg-transparent`, `text-left`): their rules are scoped under `.wui-overlay` so they outrank a utility class
+   whatever the order of the stylesheets, and state the box (`display`) themselves. */
+.wui-el.wui-has-note {
+  box-shadow: inset 3px 0 0 hsl(var(--warning) / 0.7);
+}
+.wui-overlay .wui-comment-marker {
+  display: block;
+  position: absolute;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid hsl(var(--warning) / 0.6);
+  border-radius: 9px;
+  background: hsl(var(--card));
+  color: hsl(var(--warning));
+  font:
+    600 10px/16px system-ui,
+    sans-serif;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 6;
+}
+.wui-overlay .wui-comment-marker:hover {
+  background: hsl(var(--muted));
+}
+
+/* Storyboard (and other app-supplied) thumbnail markers: a small framed image pinned to the right margin,
+   outside the editable page, aligned to its element's top. */
+.wui-overlay .wui-storyboard-marker {
+  display: block;
+  position: absolute;
+  right: 6px;
+  width: 56px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+  background: hsl(var(--card));
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 6;
+  box-shadow: var(--shadow-sm);
+}
+.wui-overlay .wui-storyboard-marker > div {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wui-overlay .wui-storyboard-marker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wui-overlay .wui-storyboard-marker:hover {
+  border-color: hsl(var(--foreground) / 0.55);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- Page view: read-only sheets drawn from the layout engine ---- */
+.wui-pageview {
+  position: relative;
+  overflow: auto;
+  height: 100%;
+  background: var(--wui-bg, hsl(var(--muted)));
+  padding: 24px 16px 96px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.wui-pageview-note {
+  /* Its colour is the shared view's class (text-muted-foreground). */
+  font:
+    14px system-ui,
+    sans-serif;
+}
+.wui-sheet {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  margin: 0 auto 20px;
+  background: var(--wui-paper, hsl(var(--card)));
+  color: var(--wui-ink, hsl(var(--card-foreground)));
+  box-shadow: var(--shadow-md);
+  text-align: left;
+  overflow: hidden;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+.wui-pl {
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+}
+.wui-gl {
+  position: absolute;
+  white-space: pre;
+  cursor: default;
+  user-select: none;
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+}
+.wui-pl:hover {
+  background: hsl(var(--primary) / 0.07);
+}
+.wui-deco,
+.wui-tl {
+  position: absolute;
+  white-space: pre;
+  pointer-events: none;
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+}
+
+/* Revision display (page view): margin asterisks, a tinted band at the top of a revised page, the coloured header label. */
+.wui-rev-mark {
+  position: absolute;
+  top: 0;
+  white-space: pre;
+  pointer-events: none;
+  font-weight: 700;
+  user-select: none;
+}
+.wui-rev-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0.16in;
+  pointer-events: none;
+}
+.wui-deco-revision {
+  font-weight: 700;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  .wui-pageview {
+    overflow: visible;
+    height: auto;
+    padding: 0;
+    background: none;
+  }
+  /* Paper and ink as printed, whatever the theme on screen: content, not chrome. */
+  .wui-sheet {
+    background: #fff;
+    color: #000;
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .wui-sheet:last-child {
+    break-after: auto;
+  }
+  .wui-pl:hover {
+    background: none;
+  }
+}
+
+/* The type of the line at the caret (TypeHint.tsx): below the caret, never in the way of the text being typed. */
+.wui-type-hint {
+  position: absolute;
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  /* A tooltip: the theme's ink as the ground, its ground as the ink. */
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  font:
+    600 11px/1.5 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+}
+.wui-type-hint-key {
+  font-weight: 400;
+  opacity: 0.7;
+}
+@media print {
+  .wui-type-hint {
+    display: none;
+  }
+}
+
+/* The automatic continued mark after a cue: generated content, so it is never part of the text or the caret's way. */
+.wui-el[data-contd]::after {
+  content: attr(data-contd);
+  opacity: 0.55;
+}
+
+/* Character names while typing a cue (`CueList` in editing/EditorOverlays.tsx). */
+.wui-cue-complete {
+  position: absolute;
+  margin: 3px 0 0;
+  padding: 3px;
+  list-style: none;
+  min-width: 160px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  box-shadow: var(--shadow-lg);
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+  color: hsl(var(--popover-foreground));
+  pointer-events: auto;
+  user-select: none;
+  z-index: 6;
+}
+.wui-overlay .wui-cue-option {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 3px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wui-overlay .wui-cue-option:hover {
+  background: hsl(var(--muted));
+}
+.wui-overlay .wui-cue-option-active,
+.wui-overlay .wui-cue-option-active:hover {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+@media print {
+  .wui-cue-complete {
+    display: none;
+  }
+}
+
+/* --- Navigator and IndexCards ---
+   Their layout and colours are Tailwind classes in the shared components
+   (src/structure). Only what a class cannot state lives here: the marks of a
+   drag in progress, which the web side of the `Reorder` pair sets. */
+.wui-nav-list,
+.wui-cards-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wui-nav-row.wui-dragging,
+.wui-card.wui-dragging {
+  opacity: 0.4;
+}
+.wui-nav-row.wui-drop-before::before,
+.wui-nav-row.wui-drop-after::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: hsl(var(--primary));
+  z-index: 1;
+  pointer-events: none;
+}
+.wui-nav-row.wui-drop-before::before {
+  top: -2px;
+}
+.wui-nav-row.wui-drop-after::after {
+  bottom: -2px;
+}
+.wui-card.wui-drop-before::before,
+.wui-card.wui-drop-after::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 4px;
+  background: hsl(var(--primary));
+  border-radius: 2px;
+  pointer-events: none;
+}
+.wui-card.wui-drop-before::before {
+  left: -8px;
+}
+.wui-card.wui-drop-after::after {
+  right: -8px;
+}

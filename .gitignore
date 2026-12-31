@@ -1,6 +1,11 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
-*.log
-.DS_Store
-screenshots/
-dist-demo/
+
+# Claude Code local settings
+.claude/settings.local.json
+.env
+.env.local
+.env.merged
